@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Supprimer une personne</title>
+    <!-- CSS dans static/ (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <div id="form_container">
+            <!-- Formulaire envoyé en POST vers /deletePerson (slides 121-122 et 131) -->
+            <form action="/deletePerson" method="post">
+                <!-- name="id" : nom exact du champ récupéré avec request.form (slide 132)
+                     L'ID = numéro de la ligne dans le tableau (colonne N°) -->
+                <div class="form_group">
+                    <label class="form_label" for="form_id">ID:</label>
+                    <input class="form_field" type="number" id="form_id" name="id" min="1" step="1" required>
+                </div>
+
+                <!-- Condition Jinja (slide 140) message d'erreur passé par render_template (slide 126) -->
+                {% if erreur %}
+                <p style="color: #d81e1e;">{{ erreur }}</p>
+                {% endif %}
+
+                <div class="form_group">
+                    <button type="submit" class="btn-del">Supprimer</button>
+                    <a href="/" class="btn-consol" style="text-decoration: none;">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

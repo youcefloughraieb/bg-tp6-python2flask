@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Python/Flask</title>
+    <!-- Le CSS doit être dans le dossier static/ (arborescence Flask, slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col_number">N°</th>
+                    <th class="col_text">Nom</th>
+                    <th class="col_text">Prénom</th>
+                    <th class="col_number">Points</th>
+                    <th class="col_chkbox">Select</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Boucle for Jinja (scénario 3 du cours, slides 136 à 140  -->
+                {% for p in persons %}
+                <tr>
+                    <!-- loop.index = numéro de la ligne, calculé dynamiquement (1, 2, 3...) -->
+                    <td class="col_number">{{ loop.index }}</td>
+                    <td class="col_text">{{ p.nom }}</td>
+                    <td class="col_text">{{ p.prenom }}</td>
+                    <td class="col_number">{{ p.points }}</td>
+                    <td class="col_chkbox"><input type="checkbox"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!--  tableau : variables lignes et points (slide 128) -->
+        <div id="container_summary">
+            <p id="p1">{{ lignes }} ligne(s)</p>
+            <p id="p3">Total point(s)= {{ points }}</p>
+        </div>
+
+        <!--décorateur @app.route slides 105-108 -->
+        <div id="container_btn">
+            <a href="/dataJson" class="btn-consol" style="text-decoration: none;">Console Tableau</a>
+            <div style="display: flex; gap: 8px;">
+                <a href="/formDelete" class="btn-del" style="text-decoration: none;">Supprimer</a>
+                <a href="/formAdd" class="btn-add" style="text-decoration: none;">Ajouter</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

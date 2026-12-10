@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Console Tableau (JSON)</title>
+    <!-- CSS dans static/ (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <div id="form_container">
+            <h3>Console Tableau</h3>
+            <!-- data_json : chaîne JSON construite côté serveur avec json.dumps (slide 33) affichée avec les doubles accolades (slide 128). Elle encode persons, lignes et points. -->
+            <pre style="text-align: left;">{{ data_json }}</pre>
+            <!-- Retour : retour à l'index (route "/") -->
+            <a href="/" class="btn-consol" style="text-decoration: none;">Retour</a>
+        </div>
+    </div>
+</body>
+</html>

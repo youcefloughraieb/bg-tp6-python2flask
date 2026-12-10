@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Ajouter une personne</title>
+    <!-- CSS dans static/ (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <div id="form_container">
+            <!--  method = POST pour envoyer les champs dans le corps de la requête (slides 121-122 pour action/method, slide 131 pour POST) -->
+            <form action="/addPerson" method="post">
+                <!-- name="nom" "prenom" "points" : noms exacts récupérés côté serveur
+                     avec request.form (slide 132) -->
+                <div class="form_group">
+                    <label class="form_label" for="form_nom">Nom:</label>
+                    <input class="form_field" type="text" id="form_nom" name="nom" required>
+                </div>
+                <div class="form_group">
+                    <label class="form_label" for="form_prenom">Prénom:</label>
+                    <input class="form_field" type="text" id="form_prenom" name="prenom" required>
+                </div>
+                <div class="form_group">
+                    <label class="form_label" for="form_points">Points:</label>
+                    <input class="form_field" type="number" id="form_points" name="points" step="1" required>
+                </div>
+
+                <!-- Bloc if dans le template Jinja (slide 140) erreur est passée par render_template en cas de problème (slide 126) -->
+                {% if erreur %}
+                <p style="color: #d81e1e;">{{ erreur }}</p>
+                {% endif %}
+
+                <div class="form_group">
+                    <button type="submit" class="btn-add">Ajouter</button>
+                    <a href="/" class="btn-consol" style="text-decoration: none;">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
